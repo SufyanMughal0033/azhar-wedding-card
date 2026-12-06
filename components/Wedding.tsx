@@ -555,14 +555,26 @@ function Closing() {
             Two Hearts, One Beautiful Beginning
           </motion.p>
 
-          <motion.h2
-            {...reveal(2)}
-            className="mt-5 flex flex-col items-center"
-          >
-            <span className="foil couple-name text-[clamp(2rem,9vw,2.6rem)] sm:text-6xl">ANSHARAH</span>
-            <span aria-hidden className="my-1 font-script text-4xl text-gold sm:my-2 sm:text-6xl">&amp;</span>
-            <span className="foil couple-name text-[clamp(2rem,9vw,2.6rem)] sm:text-6xl">AZHAR</span>
-          </motion.h2>
+         
+<motion.h2
+  {...reveal(2)}
+  className="mt-8 flex flex-col items-center overflow-visible py-3 leading-[1.25]"
+>
+  <span className="foil couple-name block px-3 py-2 text-[clamp(2rem,9vw,2.6rem)] leading-[1.25] sm:text-6xl">
+    ANSHARAH
+  </span>
+
+  <span
+    aria-hidden
+    className="my-2 font-script text-4xl leading-none text-gold sm:text-6xl"
+  >
+    &amp;
+  </span>
+
+  <span className="foil couple-name block px-3 py-2 text-[clamp(2rem,9vw,2.6rem)] leading-[1.25] sm:text-6xl">
+    AZHAR
+  </span>
+</motion.h2>
 
           <Flourish className="mt-6 w-44 sm:w-60" />
 
@@ -571,35 +583,51 @@ function Closing() {
             <br className="hidden sm:block" /> EVEN MORE SPECIAL
           </motion.p>
 
-          <motion.div {...reveal(4)} className="mt-9 flex flex-col items-center">
-            <span className="font-script text-2xl text-[#a08049]">With love &amp; gratitude</span>
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="mt-8 inline-flex items-center gap-2 border-b border-[#b69a59] pb-2 font-display text-[.62rem] tracking-[.35em] text-[#87485b] transition-colors hover:text-[#b69a59]"
-            >
-              <ArrowUp size={14} />
-              <motion.div {...reveal(4)} className="mt-8">
-  <p className="font-display text-xs tracking-[.3em] text-[#a08049]">
-    FOR ANY QUERIES, CONTACT
-  </p>
+         
+<motion.div {...reveal(4)} className="mt-9 flex flex-col items-center">
+  <span className="font-script text-2xl text-[#a08049]">
+    With love &amp; gratitude
+  </span>
 
-  <div className="mt-5 flex flex-col items-center gap-3 font-display text-sm tracking-wider text-[#87485b]">
-    <a href="tel:03217671973" className="transition-colors hover:text-[#b69a59]">
-      Mohsin Shahzad — 0321 7671973
-    </a>
+  <div className="mt-8">
+    <p className="font-display text-xs tracking-[.3em] text-[#a08049]">
+      FOR ANY QUERIES, CONTACT
+    </p>
 
-    <a href="tel:03341953572" className="transition-colors hover:text-[#b69a59]">
-     Muhammad Mahad — 0334 1953572
-    </a>
-
-    <a href="tel:03086342929" className="transition-colors hover:text-[#b69a59]">
-      Muhammad Musa — 0308 6342929
-    </a>
+    <div className="mt-5 flex flex-col items-center gap-3 font-display text-sm tracking-wider text-[#87485b]">
+      <a href="tel:03217671973" className="transition-colors hover:text-[#b69a59]">
+        Mohsin Shahzad — 0321 7671973
+      </a>
+      <a href="tel:03341953572" className="transition-colors hover:text-[#b69a59]">
+        Muhammad Mahad — 0334 1953572
+      </a>
+      <a href="tel:03086342929" className="transition-colors hover:text-[#b69a59]">
+        Muhammad Musa — 0308 6342929
+      </a>
+    </div>
   </div>
+
+  <button
+    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    className="mt-8 inline-flex items-center gap-2 border-b border-[#b69a59] pb-2 font-display text-[.62rem] tracking-[.35em] text-[#87485b] transition-colors hover:text-[#b69a59]"
+  >
+    <ArrowUp size={14} />
+    BACK TO TOP
+  </button>
+
+  <p className="mt-12 font-display text-[.6rem] tracking-[.25em] text-[#a08049]">
+    DESIGNED BY{" "}
+    <a
+      href="https://techlance.website/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-semibold underline decoration-[#b69a59] underline-offset-4 transition-colors hover:text-[#87485b]"
+    >
+      TECHLANCE
+    </a>
+  </p>
 </motion.div>
-              BACK TO TOP
-            </button>
-          </motion.div>
+
         </div>
       </div>
     </section>

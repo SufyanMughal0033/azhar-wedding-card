@@ -182,29 +182,40 @@ export default function Curtain({
         <span className="sr-only">Tap to open invitation</span>
 
         {/* GOLDEN GLOW */}
-        <motion.span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full"
-          animate={{
-            opacity:
-              phase === "press" ? 0.95 : [0.22, 0.5, 0.22],
-            scale:
-              phase === "press" ? 1.08 : [0.98, 1.04, 0.98],
-          }}
-          transition={
-            phase === "press"
-              ? { duration: 0.25 }
-              : {
-                  duration: 3.2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }
-          }
-          style={{
-            boxShadow:
-              "0 0 34px 12px rgba(255,231,176,.58), inset 0 0 24px rgba(255,249,228,.32)",
-          }}
-        />
+     
+<motion.span
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-0 z-0 rounded-full"
+  initial={false}
+  animate={
+    phase === "press"
+      ? {
+          opacity: 1,
+          scale: 1.08,
+        }
+      : {
+          opacity: [0.35, 0.8, 0.35],
+          scale: [0.98, 1.04, 0.98],
+        }
+  }
+  transition={
+    phase === "press"
+      ? {
+          duration: 0.3,
+          ease: "easeOut",
+        }
+      : {
+          duration: 2.5,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }
+  }
+  style={{
+    boxShadow:
+      "0 0 25px 10px rgba(255,220,150,0.65), 0 0 55px 18px rgba(255,231,176,0.35), inset 0 0 25px rgba(255,249,228,0.45)",
+  }}
+/>
+
 
         {/* SPARKS */}
         {phase === "press" &&
