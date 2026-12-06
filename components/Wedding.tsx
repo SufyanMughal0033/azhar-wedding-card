@@ -476,38 +476,6 @@ function Invitation() {
   );
 }
 
-/* Single eyelid blink: only for the Invitation -> Mehndi crossing (scrolling down) */
-function EyeBlink() {
-  const [run, setRun] = useState(0);
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    if (reduce) return;
-    let armed = true, busy = false, raf = 0;
-    const check = () => {
-      raf = 0;
-      const el = document.getElementById("mehndi"); if (!el) return;
-      const top = el.getBoundingClientRect().top, vh = window.innerHeight;
-      if (top > vh * 0.92) armed = true;                       // user is back above: re-arm
-      if (armed && !busy && top > 0 && top <= vh * 0.55) {      // seam has risen into view while scrolling down
-        armed = false; busy = true; setRun(n => n + 1);
-        // at the moment the eyes are fully closed, land on the Mehndi section
-        setTimeout(() => { const t = document.getElementById("mehndi"); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY, behavior: "instant" as ScrollBehavior }); }, 230);
-        setTimeout(() => { busy = false; setRun(0); }, 700);
-      }
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); };
-  }, [reduce]);
-  if (!run) return null;
-  return (
-    <div key={run} aria-hidden className="pointer-events-none fixed inset-0 z-[65] overflow-hidden">
-      <div className="blink-lid blink-top" />
-      <div className="blink-lid blink-bottom" />
-    </div>
-  );
-}
-
 function Countdown() {
   const target = new Date(2026, 11, 31, 0, 0, 0).getTime(); // visitor's local timezone
   const [now, setNow] = useState<number|null>(null);
@@ -646,6 +614,6 @@ export default function Wedding() {
     <Curtain onOpen={()=>setStarted(true)} onReveal={()=>setShown(true)}/>
     <Music started={started}/>
     {started && <Petals n={shown?10:26}/>}
-    {shown && <><EyeBlink/><Invitation/><Mehndi e={m}/><Baraat e={h}/><Walima e={w}/><Countdown/><Closing/></>}
+    {shown && <><Invitation/><Mehndi e={m}/><Baraat e={h}/><Walima e={w}/><Countdown/><Closing/></>}
   </main>);
 }
