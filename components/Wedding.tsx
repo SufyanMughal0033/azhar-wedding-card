@@ -116,7 +116,7 @@ function Mehndi({ e }: { e: EventItem }) {
       <div>
         <motion.p {...reveal()} className="font-script text-3xl text-[#f3d98b] sm:text-4xl">Chapter One</motion.p>
         <motion.h2 {...reveal(1)} className="foil font-display text-[22vw] italic leading-[.9] md:text-[10rem]">Mehndi</motion.h2>
-        <motion.div {...reveal(2)} className="max-w-md"><Flourish className="mt-4 w-56 !mx-0"/><p className="mt-4 font-display text-2xl tracking-[.25em] sm:text-3xl">30 DECEMBER 2026</p></motion.div>
+        <motion.div {...reveal(2)} className="max-w-md"><Flourish className="mt-4 w-56 !mx-0"/><p className="mt-4 font-display text-2xl tracking-[.25em] sm:text-3xl">Wednesday 30 DECEMBER 2026</p></motion.div>
       </div>
       <motion.div {...reveal(3)}><Location e={e} variant="arch" dark/></motion.div>
     </div></section>);
@@ -170,7 +170,7 @@ function Baraat({ e }: { e: EventItem }) {
           {...reveal(3)}
           className="mt-6 font-display text-lg tracking-[.28em] text-white sm:text-2xl sm:tracking-[.38em]"
         >
-          31 December 2026
+         Thursday 31 December 2026
         </motion.p>
 
        
@@ -198,7 +198,7 @@ function Walima({ e }: { e: EventItem }) {
     <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col items-end justify-center px-6 py-40 text-right">
       <motion.p {...reveal()} className="font-script text-3xl text-gold sm:text-4xl">Chapter Three</motion.p>
       <motion.h2 {...reveal(1)} className="font-script text-[24vw] leading-[.9] md:text-[11rem]">The Walima</motion.h2>
-      <motion.div {...reveal(2)}><p className="font-display text-2xl tracking-[.25em] sm:text-3xl">02 JANUARY 2027</p><Flourish className="mt-4 w-56 !mr-0"/></motion.div>
+      <motion.div {...reveal(2)}><p className="font-display text-2xl tracking-[.25em] sm:text-3xl"> Saturday 02 JANUARY 2027</p><Flourish className="mt-4 w-56 !mr-0"/></motion.div>
       <motion.div {...reveal(3)} className="mt-12 w-full max-w-sm"><Location e={e} variant="arch"/></motion.div>
     </div></section>);
 }
